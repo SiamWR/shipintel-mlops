@@ -1,0 +1,55 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Raw datasets
+/data/raw/*
+!/data/raw/.gitkeep
+
+# Processed datasets
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Generated model artifacts
+/artifacts/
+/models/
+*.pkl
+*.joblib
+*.keras
+*.h5
+
+# MLflow artifacts
+/mlruns/
+/mlartifacts/
+mlflow.db
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Testing and linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Application logs
+/logs/
+*.log
+
+# Editor settings
+.vscode/9
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
