@@ -1,0 +1,97 @@
+{
+    "generated_at": "2026-11-30T10:56:50.854130+00:00",
+    "quality_gate": "passed",
+    "allow_etl": true,
+    "stages_checked": 5,
+    "stages_passed": 2,
+    "stages_with_warnings": 3,
+    "stages_failed": 0,
+    "expected_checks": 52,
+    "total_checks": 52,
+    "checks_passed": 40,
+    "checks_with_warnings": 12,
+    "checks_failed": 0,
+    "checks_skipped": 0,
+    "stages": [
+        {
+            "stage": "schema_and_primary_keys",
+            "module": "src.data.validation",
+            "report": "reports/data_validation.json",
+            "expected_checks": 9,
+            "exit_code": 0,
+            "status": "passed",
+            "counts": {
+                "checked": 9,
+                "passed": 9,
+                "warnings": 0,
+                "failed": 0,
+                "skipped": 0
+            },
+            "error": null
+        },
+        {
+            "stage": "foreign_keys",
+            "module": "src.data.relationships",
+            "report": "reports/relationship_validation.json",
+            "expected_checks": 6,
+            "exit_code": 0,
+            "status": "passed",
+            "counts": {
+                "checked": 6,
+                "passed": 6,
+                "warnings": 0,
+                "failed": 0,
+                "skipped": 0
+            },
+            "error": null
+        },
+        {
+            "stage": "numeric_ranges",
+            "module": "src.data.numeric_validation",
+            "report": "reports/numeric_validation.json",
+            "expected_checks": 13,
+            "exit_code": 0,
+            "status": "warning",
+            "counts": {
+                "checked": 13,
+                "passed": 11,
+                "warnings": 2,
+                "failed": 0,
+                "skipped": 0
+            },
+            "error": null
+        },
+        {
+            "stage": "timestamps",
+            "module": "src.data.timestamp_validation",
+            "report": "reports/timestamp_validation.json",
+            "expected_checks": 12,
+            "exit_code": 0,
+            "status": "warning",
+            "counts": {
+                "checked": 12,
+                "passed": 8,
+                "warnings": 4,
+                "failed": 0,
+                "skipped": 0
+            },
+            "error": null
+        },
+        {
+            "stage": "business_rules",
+            "module": "src.data.business_validation",
+            "report": "reports/business_validation.json",
+            "expected_checks": 12,
+            "exit_code": 0,
+            "status": "warning",
+            "counts": {
+                "checked": 12,
+                "passed": 6,
+                "warnings": 6,
+                "failed": 0,
+                "skipped": 0
+            },
+            "error": null
+        }
+    ]
+}

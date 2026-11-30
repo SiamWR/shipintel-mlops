@@ -97,6 +97,38 @@ Raw datasets are not distributed with this repository.
 - [ ] Cloud deployment
 - [ ] Final release
 
+## Data Validation
+
+ShipIntel implements a configuration-driven data
+validation system covering:
+
+- Schema validation
+- Primary-key validation
+- Foreign-key validation
+- Numeric constraints
+- Timestamp consistency
+- Business-rule validation
+- Training eligibility
+- Automated data quality gates
+
+Run the complete validation pipeline:
+
+    python -m src.data.validate_all
+
+Run automated tests:
+
+    python -m pytest -W error -v
+
+### Validation Results
+
+- [Data Validation Documentation](docs/data_validation.md)
+- [Consolidated Validation Report](reports/validation_summary.json)
+- [Structural Validation](reports/data_validation.json)
+- [Relationship Validation](reports/relationship_validation.json)
+- [Numeric Validation](reports/numeric_validation.json)
+- [Timestamp Validation](reports/timestamp_validation.json)
+- [Business Validation](reports/business_validation.json)
+
 ## Project Status
 
 In active development.

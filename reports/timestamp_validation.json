@@ -1,0 +1,155 @@
+{
+    "validation_stage": "timestamps",
+    "dataset": "orders",
+    "rules_checked": 12,
+    "rules_passed": 8,
+    "rules_with_warnings": 4,
+    "rules_failed": 0,
+    "rules_skipped": 0,
+    "timestamp_results": [
+        {
+            "status": "passed",
+            "passed": true,
+            "total_rows": 99441,
+            "valid_rows": 99441,
+            "missing_rows": 0,
+            "disallowed_missing_rows": 0,
+            "invalid_format_rows": 0,
+            "invalid_rows": 0,
+            "observed_min": "2016-09-04T21:15:19",
+            "observed_max": "2018-10-17T17:30:18",
+            "column": "order_purchase_timestamp"
+        },
+        {
+            "status": "passed",
+            "passed": true,
+            "total_rows": 99441,
+            "valid_rows": 99281,
+            "missing_rows": 160,
+            "disallowed_missing_rows": 0,
+            "invalid_format_rows": 0,
+            "invalid_rows": 0,
+            "observed_min": "2016-09-15T12:16:38",
+            "observed_max": "2018-09-03T17:40:06",
+            "column": "order_approved_at"
+        },
+        {
+            "status": "passed",
+            "passed": true,
+            "total_rows": 99441,
+            "valid_rows": 97658,
+            "missing_rows": 1783,
+            "disallowed_missing_rows": 0,
+            "invalid_format_rows": 0,
+            "invalid_rows": 0,
+            "observed_min": "2016-10-08T10:34:01",
+            "observed_max": "2018-09-11T19:48:28",
+            "column": "order_delivered_carrier_date"
+        },
+        {
+            "status": "passed",
+            "passed": true,
+            "total_rows": 99441,
+            "valid_rows": 96476,
+            "missing_rows": 2965,
+            "disallowed_missing_rows": 0,
+            "invalid_format_rows": 0,
+            "invalid_rows": 0,
+            "observed_min": "2016-10-11T13:46:32",
+            "observed_max": "2018-10-17T13:22:46",
+            "column": "order_delivered_customer_date"
+        },
+        {
+            "status": "passed",
+            "passed": true,
+            "total_rows": 99441,
+            "valid_rows": 99441,
+            "missing_rows": 0,
+            "disallowed_missing_rows": 0,
+            "invalid_format_rows": 0,
+            "invalid_rows": 0,
+            "observed_min": "2016-09-30T00:00:00",
+            "observed_max": "2018-11-12T00:00:00",
+            "column": "order_estimated_delivery_date"
+        }
+    ],
+    "chronology_results": [
+        {
+            "status": "passed",
+            "total_rows": 99441,
+            "comparable_rows": 99281,
+            "skipped_rows": 160,
+            "violation_rows": 0,
+            "date_only": false,
+            "rule": "purchase_before_approval",
+            "earlier": "order_purchase_timestamp",
+            "later": "order_approved_at"
+        },
+        {
+            "status": "warning",
+            "total_rows": 99441,
+            "comparable_rows": 97658,
+            "skipped_rows": 1783,
+            "violation_rows": 166,
+            "date_only": false,
+            "rule": "purchase_before_carrier",
+            "earlier": "order_purchase_timestamp",
+            "later": "order_delivered_carrier_date"
+        },
+        {
+            "status": "passed",
+            "total_rows": 99441,
+            "comparable_rows": 96476,
+            "skipped_rows": 2965,
+            "violation_rows": 0,
+            "date_only": false,
+            "rule": "purchase_before_delivery",
+            "earlier": "order_purchase_timestamp",
+            "later": "order_delivered_customer_date"
+        },
+        {
+            "status": "warning",
+            "total_rows": 99441,
+            "comparable_rows": 97644,
+            "skipped_rows": 1797,
+            "violation_rows": 1359,
+            "date_only": false,
+            "rule": "approval_before_carrier",
+            "earlier": "order_approved_at",
+            "later": "order_delivered_carrier_date"
+        },
+        {
+            "status": "warning",
+            "total_rows": 99441,
+            "comparable_rows": 96462,
+            "skipped_rows": 2979,
+            "violation_rows": 61,
+            "date_only": false,
+            "rule": "approval_before_delivery",
+            "earlier": "order_approved_at",
+            "later": "order_delivered_customer_date"
+        },
+        {
+            "status": "warning",
+            "total_rows": 99441,
+            "comparable_rows": 96475,
+            "skipped_rows": 2966,
+            "violation_rows": 23,
+            "date_only": false,
+            "rule": "carrier_before_delivery",
+            "earlier": "order_delivered_carrier_date",
+            "later": "order_delivered_customer_date"
+        },
+        {
+            "status": "passed",
+            "total_rows": 99441,
+            "comparable_rows": 99441,
+            "skipped_rows": 0,
+            "violation_rows": 0,
+            "date_only": true,
+            "rule": "purchase_before_estimated_delivery",
+            "earlier": "order_purchase_timestamp",
+            "later": "order_estimated_delivery_date"
+        }
+    ]
+}
