@@ -1,0 +1,82 @@
+{
+    "stage": "target_generation",
+    "prepared_orders": 96394,
+    "aggregated_orders": 96394,
+    "labeled_orders": 96394,
+    "output_column_count": 21,
+    "candidate_feature_count": 15,
+    "target_column": "is_delayed",
+    "target_dtype": "int8",
+    "target_definition": "Actual delivery calendar date is later than estimated delivery calendar date",
+    "class_distribution": {
+        "0": {
+            "label": "on_time",
+            "count": 89862,
+            "percentage": 93.2236
+        },
+        "1": {
+            "label": "delayed",
+            "count": 6532,
+            "percentage": 6.7764
+        }
+    },
+    "prediction_timestamp": "order_approved_at",
+    "label_availability_column": "label_available_at",
+    "label_availability_policy": "conservative_completed_delivery_timestamp",
+    "missing_target_rows": 0,
+    "candidate_feature_columns": [
+        "total_items",
+        "unique_products",
+        "unique_sellers",
+        "unique_product_categories",
+        "dominant_product_category",
+        "total_order_price",
+        "total_freight_value",
+        "total_product_weight_g",
+        "total_product_volume_cm3",
+        "min_shipping_distance_km",
+        "mean_shipping_distance_km",
+        "max_shipping_distance_km",
+        "distance_missing_ratio",
+        "weight_missing_ratio",
+        "volume_missing_ratio"
+    ],
+    "metadata_columns": [
+        "order_id",
+        "order_purchase_timestamp",
+        "order_approved_at",
+        "order_estimated_delivery_date",
+        "label_available_at"
+    ],
+    "excluded_from_model_inputs": [
+        "order_id",
+        "order_purchase_timestamp",
+        "order_approved_at",
+        "order_estimated_delivery_date",
+        "label_available_at",
+        "is_delayed"
+    ],
+    "output_columns": [
+        "order_id",
+        "total_items",
+        "unique_products",
+        "unique_sellers",
+        "unique_product_categories",
+        "dominant_product_category",
+        "total_order_price",
+        "total_freight_value",
+        "total_product_weight_g",
+        "total_product_volume_cm3",
+        "min_shipping_distance_km",
+        "mean_shipping_distance_km",
+        "max_shipping_distance_km",
+        "distance_missing_ratio",
+        "weight_missing_ratio",
+        "volume_missing_ratio",
+        "order_purchase_timestamp",
+        "order_approved_at",
+        "order_estimated_delivery_date",
+        "label_available_at",
+        "is_delayed"
+    ]
+}

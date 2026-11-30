@@ -1,0 +1,386 @@
+{
+    "pipeline_name": "shipintel_etl",
+    "report_version": 1,
+    "run_id": "2214a79368f146858efea105533aec09",
+    "status": "passed",
+    "started_at": "2026-11-30T16:24:24.368291+00:00",
+    "finished_at": "2026-11-30T16:26:28.934855+00:00",
+    "duration_seconds": 124.566516,
+    "failed_stage": null,
+    "error": null,
+    "stages": {
+        "configuration": {
+            "status": "passed",
+            "started_at": "2026-11-30T16:24:24.394258+00:00",
+            "finished_at": "2026-11-30T16:24:24.427506+00:00",
+            "duration_seconds": 0.033662
+        },
+        "raw_validation": {
+            "status": "passed",
+            "started_at": "2026-11-30T16:24:24.427506+00:00",
+            "finished_at": "2026-11-30T16:25:57.199623+00:00",
+            "duration_seconds": 92.771207
+        },
+        "data_integration": {
+            "status": "passed",
+            "started_at": "2026-11-30T16:25:57.199623+00:00",
+            "finished_at": "2026-11-30T16:26:22.675290+00:00",
+            "duration_seconds": 25.475985
+        },
+        "order_aggregation": {
+            "status": "passed",
+            "started_at": "2026-11-30T16:26:22.678289+00:00",
+            "finished_at": "2026-11-30T16:26:23.677479+00:00",
+            "duration_seconds": 0.999222
+        },
+        "target_generation": {
+            "status": "passed",
+            "started_at": "2026-11-30T16:26:23.677479+00:00",
+            "finished_at": "2026-11-30T16:26:25.385638+00:00",
+            "duration_seconds": 1.707488
+        },
+        "processed_validation": {
+            "status": "passed",
+            "started_at": "2026-11-30T16:26:25.385638+00:00",
+            "finished_at": "2026-11-30T16:26:26.686373+00:00",
+            "duration_seconds": 1.300005
+        },
+        "dataset_export": {
+            "status": "passed",
+            "started_at": "2026-11-30T16:26:26.687363+00:00",
+            "finished_at": "2026-11-30T16:26:28.873569+00:00",
+            "duration_seconds": 2.186255
+        },
+        "artifact_verification": {
+            "status": "passed",
+            "started_at": "2026-11-30T16:26:28.873569+00:00",
+            "finished_at": "2026-11-30T16:26:28.934855+00:00",
+            "duration_seconds": 0.060445
+        }
+    },
+    "raw_validation_summary": {
+        "generated_at": "2026-11-30T16:25:57.142974+00:00",
+        "quality_gate": "passed",
+        "allow_etl": true,
+        "stages_checked": 5,
+        "stages_passed": 2,
+        "stages_with_warnings": 3,
+        "stages_failed": 0,
+        "expected_checks": 52,
+        "total_checks": 52,
+        "checks_passed": 40,
+        "checks_with_warnings": 12,
+        "checks_failed": 0,
+        "checks_skipped": 0,
+        "stages": [
+            {
+                "stage": "schema_and_primary_keys",
+                "module": "src.data.validation",
+                "report": "reports/data_validation.json",
+                "expected_checks": 9,
+                "exit_code": 0,
+                "status": "passed",
+                "counts": {
+                    "checked": 9,
+                    "passed": 9,
+                    "warnings": 0,
+                    "failed": 0,
+                    "skipped": 0
+                },
+                "error": null
+            },
+            {
+                "stage": "foreign_keys",
+                "module": "src.data.relationships",
+                "report": "reports/relationship_validation.json",
+                "expected_checks": 6,
+                "exit_code": 0,
+                "status": "passed",
+                "counts": {
+                    "checked": 6,
+                    "passed": 6,
+                    "warnings": 0,
+                    "failed": 0,
+                    "skipped": 0
+                },
+                "error": null
+            },
+            {
+                "stage": "numeric_ranges",
+                "module": "src.data.numeric_validation",
+                "report": "reports/numeric_validation.json",
+                "expected_checks": 13,
+                "exit_code": 0,
+                "status": "warning",
+                "counts": {
+                    "checked": 13,
+                    "passed": 11,
+                    "warnings": 2,
+                    "failed": 0,
+                    "skipped": 0
+                },
+                "error": null
+            },
+            {
+                "stage": "timestamps",
+                "module": "src.data.timestamp_validation",
+                "report": "reports/timestamp_validation.json",
+                "expected_checks": 12,
+                "exit_code": 0,
+                "status": "warning",
+                "counts": {
+                    "checked": 12,
+                    "passed": 8,
+                    "warnings": 4,
+                    "failed": 0,
+                    "skipped": 0
+                },
+                "error": null
+            },
+            {
+                "stage": "business_rules",
+                "module": "src.data.business_validation",
+                "report": "reports/business_validation.json",
+                "expected_checks": 12,
+                "exit_code": 0,
+                "status": "warning",
+                "counts": {
+                    "checked": 12,
+                    "passed": 6,
+                    "warnings": 6,
+                    "failed": 0,
+                    "skipped": 0
+                },
+                "error": null
+            }
+        ]
+    },
+    "processed_validation_summary": {
+        "stage": "processed_dataset_validation",
+        "status": "passed",
+        "allow_export": true,
+        "dataset_rows": 96394,
+        "expected_orders": 96394,
+        "expected_order_items": 110104,
+        "output_column_count": 21,
+        "checks_executed": 30,
+        "failed_checks": [],
+        "checks": {
+            "schema": {
+                "status": "passed"
+            },
+            "nonempty": {
+                "status": "passed"
+            },
+            "reference_population": {
+                "status": "passed"
+            },
+            "feature_allowlist": {
+                "status": "passed"
+            },
+            "text_dtypes": {
+                "status": "passed"
+            },
+            "numeric_dtypes": {
+                "status": "passed"
+            },
+            "target_dtype": {
+                "status": "passed"
+            },
+            "timestamp_dtypes": {
+                "status": "passed"
+            },
+            "order_key": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "category_complete": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "order_population": {
+                "status": "passed"
+            },
+            "numeric_values": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "timestamp_completeness": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "positive_counts": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "distinct_counts": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "item_reconciliation": {
+                "status": "passed"
+            },
+            "commercial_nonnegative": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "ratio_range": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "ratio_item_consistency": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "physical_positive": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "physical_completeness": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "distance_completeness": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "distance_range": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "distance_order": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "purchase_before_approval": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "delivery_after_approval": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "approval_not_overdue": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "binary_target": {
+                "status": "passed",
+                "invalid_rows": 0
+            },
+            "both_target_classes": {
+                "status": "passed"
+            },
+            "target_matches_dates": {
+                "status": "passed",
+                "invalid_rows": 0
+            }
+        }
+    },
+    "dataset_manifest": {
+        "dataset_name": "shipintel_orders",
+        "manifest_version": 1,
+        "generated_at": "2026-11-30T16:26:28.855979+00:00",
+        "file_name": "shipintel_orders.parquet",
+        "file_format": "parquet",
+        "serialization_engine": "pyarrow",
+        "compression": "snappy",
+        "row_count": 96394,
+        "column_count": 21,
+        "file_size_bytes": 9416705,
+        "sha256": "4427b0b650192050fcd1075d52673a5801446ad25ab790e6ffb1b1ac305daf8c",
+        "columns": [
+            "order_id",
+            "total_items",
+            "unique_products",
+            "unique_sellers",
+            "unique_product_categories",
+            "dominant_product_category",
+            "total_order_price",
+            "total_freight_value",
+            "total_product_weight_g",
+            "total_product_volume_cm3",
+            "min_shipping_distance_km",
+            "mean_shipping_distance_km",
+            "max_shipping_distance_km",
+            "distance_missing_ratio",
+            "weight_missing_ratio",
+            "volume_missing_ratio",
+            "order_purchase_timestamp",
+            "order_approved_at",
+            "order_estimated_delivery_date",
+            "label_available_at",
+            "is_delayed"
+        ],
+        "data_types": {
+            "order_id": "string",
+            "total_items": "Int64",
+            "unique_products": "int64",
+            "unique_sellers": "int64",
+            "unique_product_categories": "int64",
+            "dominant_product_category": "string",
+            "total_order_price": "float64",
+            "total_freight_value": "float64",
+            "total_product_weight_g": "float64",
+            "total_product_volume_cm3": "float64",
+            "min_shipping_distance_km": "float64",
+            "mean_shipping_distance_km": "float64",
+            "max_shipping_distance_km": "float64",
+            "distance_missing_ratio": "Float64",
+            "weight_missing_ratio": "Float64",
+            "volume_missing_ratio": "Float64",
+            "order_purchase_timestamp": "datetime64[us]",
+            "order_approved_at": "datetime64[us]",
+            "order_estimated_delivery_date": "datetime64[us]",
+            "label_available_at": "datetime64[us]",
+            "is_delayed": "int8"
+        },
+        "primary_key": [
+            "order_id"
+        ],
+        "candidate_feature_count": 15,
+        "candidate_feature_columns": [
+            "total_items",
+            "unique_products",
+            "unique_sellers",
+            "unique_product_categories",
+            "dominant_product_category",
+            "total_order_price",
+            "total_freight_value",
+            "total_product_weight_g",
+            "total_product_volume_cm3",
+            "min_shipping_distance_km",
+            "mean_shipping_distance_km",
+            "max_shipping_distance_km",
+            "distance_missing_ratio",
+            "weight_missing_ratio",
+            "volume_missing_ratio"
+        ],
+        "metadata_columns": [
+            "order_id",
+            "order_purchase_timestamp",
+            "order_approved_at",
+            "order_estimated_delivery_date",
+            "label_available_at"
+        ],
+        "target_column": "is_delayed",
+        "class_distribution": {
+            "0": 89862,
+            "1": 6532
+        },
+        "prediction_timestamp": "order_approved_at",
+        "label_availability_column": "label_available_at",
+        "validation_status": "passed",
+        "validation_checks_executed": 30,
+        "failed_validation_checks": [],
+        "expected_order_items": 110104,
+        "roundtrip_verified": true,
+        "library_versions": {
+            "pandas": "3.1.1",
+            "pyarrow": "26.0.1"
+        }
+    },
+    "stages_passed": 8,
+    "stages_failed": 0,
+    "stages_skipped": 0
+}

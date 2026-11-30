@@ -1,0 +1,37 @@
+{
+    "stage": "order_preprocessing",
+    "original_orders": 99441,
+    "validation_eligibility": {
+        "total_orders": 99441,
+        "delivered_orders": 96478,
+        "eligible_orders": 96394,
+        "excluded_orders": 3047,
+        "eligibility_percentage": 96.94,
+        "exclusion_reasons": {
+            "not_delivered": 2963,
+            "invalid_purchase": 0,
+            "invalid_approval": 14,
+            "invalid_delivery": 8,
+            "invalid_estimated_delivery": 0,
+            "purchase_after_approval": 0,
+            "delivery_before_approval": 61,
+            "already_overdue_at_approval": 4,
+            "delivered_without_items": 0
+        },
+        "reason_counts_may_overlap": true
+    },
+    "equal_approval_delivery_exclusions": 0,
+    "prepared_orders": 96394,
+    "excluded_orders": 3047,
+    "output_columns": [
+        "order_id",
+        "customer_id",
+        "order_purchase_timestamp",
+        "order_approved_at",
+        "order_estimated_delivery_date",
+        "order_delivered_customer_date"
+    ],
+    "target_only_columns": [
+        "order_delivered_customer_date"
+    ]
+}

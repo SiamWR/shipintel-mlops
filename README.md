@@ -129,6 +129,135 @@ Run automated tests:
 - [Timestamp Validation](reports/timestamp_validation.json)
 - [Business Validation](reports/business_validation.json)
 
+## ETL Pipeline
+
+ShipIntel includes a modular and automated ETL pipeline that
+transforms nine relational Olist datasets into a validated
+historical dataset for delivery-delay prediction.
+
+### Architecture
+
+```mermaid
+flowchart TD
+    A[Raw Olist Datasets] --> B[Raw Data Quality Gate]
+    B --> C[Data Preprocessing]
+    C --> D[Relational Integration]
+    D --> E[Order-Level Aggregation]
+    E --> F[Target Generation]
+    F --> G[Processed Data Quality Gate]
+    G --> H[Parquet Export]
+    H --> I[SHA-256 Verification]
+    I --> J[Historical ML Dataset]
+```
+
+### Engineering Capabilities
+
+- Configurable raw-data validation
+- Automated quality gates
+- Relational dataset integration
+- Order-level feature aggregation
+- Historical target generation
+- Measurement completeness handling
+- Candidate feature allowlisting
+- Validated Parquet serialization
+- SHA-256 artifact integrity verification
+- Centralized ETL orchestration
+- Stage-level logging and timing
+- Automated failure handling and recovery testing
+
+### Processed Dataset
+
+| Metric | Value |
+|---|---:|
+| Source datasets | 9 |
+| Historical orders | 96,394 |
+| Reconciled order items | 110,104 |
+| Dataset columns | 21 |
+| Candidate ML features | 15 |
+| On-time orders | 89,862 |
+| Delayed orders | 6,532 |
+| Raw validation checks | 52 |
+| Processed validation checks | 30 |
+| ETL pipeline stages | 8 |
+| Automated tests | 202 |
+
+### Execute the ETL Pipeline
+
+After configuring the development environment and obtaining
+the required source datasets, execute:
+
+```powershell
+python -m src.data.etl_pipeline
+```
+
+Generated artifacts:
+
+```text
+data/processed/shipintel_orders.parquet
+reports/dataset_manifest.json
+reports/etl_pipeline_report.json
+```
+
+### Automated Testing
+
+Run the ordinary development test suite:
+
+```powershell
+python -m pytest -W error -v
+```
+
+Enable real-data end-to-end testing:
+
+```powershell
+$env:SHIPINTEL_RUN_E2E = "1"
+python -m pytest -W error -v -s
+Remove-Item Env:SHIPINTEL_RUN_E2E -ErrorAction SilentlyContinue
+```
+
+Latest verified release-quality test result:
+
+```text
+202 passed in 142.09s
+```
+
+### Code Quality
+
+```powershell
+python -m ruff check src tests
+python -m ruff format --check src tests
+```
+
+### Technical Documentation
+
+- [Data Audit](docs/data_audit.md)
+- [Data Validation](docs/data_validation.md)
+- [ETL Pipeline Architecture](docs/etl_pipeline.md)
+- [Processed Dataset Contract](docs/processed_dataset_contract.md)
+
+### Development Status
+
+Completed milestones:
+
+- Project architecture and initialization
+- Dataset acquisition
+- Automated data auditing
+- Configurable raw-data validation
+- Professional ETL pipeline
+- Validated historical dataset export
+- End-to-end ETL testing
+
+Upcoming development:
+
+- Exploratory data analysis
+- Feature engineering
+- Chronological dataset preparation
+- Machine learning model development
+- Experiment tracking
+- Model deployment
+- Model monitoring
+- CI/CD automation
+
+
 ## Project Status
 
 In active development.

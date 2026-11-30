@@ -1,0 +1,122 @@
+{
+    "stage": "processed_dataset_validation",
+    "status": "passed",
+    "allow_export": true,
+    "dataset_rows": 96394,
+    "expected_orders": 96394,
+    "expected_order_items": 110104,
+    "output_column_count": 21,
+    "checks_executed": 30,
+    "failed_checks": [],
+    "checks": {
+        "schema": {
+            "status": "passed"
+        },
+        "nonempty": {
+            "status": "passed"
+        },
+        "reference_population": {
+            "status": "passed"
+        },
+        "feature_allowlist": {
+            "status": "passed"
+        },
+        "text_dtypes": {
+            "status": "passed"
+        },
+        "numeric_dtypes": {
+            "status": "passed"
+        },
+        "target_dtype": {
+            "status": "passed"
+        },
+        "timestamp_dtypes": {
+            "status": "passed"
+        },
+        "order_key": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "category_complete": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "order_population": {
+            "status": "passed"
+        },
+        "numeric_values": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "timestamp_completeness": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "positive_counts": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "distinct_counts": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "item_reconciliation": {
+            "status": "passed"
+        },
+        "commercial_nonnegative": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "ratio_range": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "ratio_item_consistency": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "physical_positive": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "physical_completeness": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "distance_completeness": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "distance_range": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "distance_order": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "purchase_before_approval": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "delivery_after_approval": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "approval_not_overdue": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "binary_target": {
+            "status": "passed",
+            "invalid_rows": 0
+        },
+        "both_target_classes": {
+            "status": "passed"
+        },
+        "target_matches_dates": {
+            "status": "passed",
+            "invalid_rows": 0
+        }
+    }
+}

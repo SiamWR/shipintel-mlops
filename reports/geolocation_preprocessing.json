@@ -1,0 +1,24 @@
+{
+    "stage": "geolocation_preprocessing",
+    "original_rows": 1000163,
+    "exact_duplicate_rows": 261831,
+    "raw_invalid_zip_rows": 0,
+    "raw_invalid_coordinate_rows": 29,
+    "unique_invalid_rows": 25,
+    "usable_observations": 738307,
+    "unique_zip_prefixes": 19011,
+    "zip_prefixes_with_multiple_observations": 17820,
+    "aggregation_method": "median",
+    "output_columns": [
+        "zip_prefix",
+        "latitude",
+        "longitude",
+        "geo_observations"
+    ],
+    "geographic_screening_bounds": {
+        "latitude_min": -35,
+        "latitude_max": 6,
+        "longitude_min": -75,
+        "longitude_max": -28
+    }
+}

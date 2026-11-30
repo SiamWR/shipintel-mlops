@@ -1,0 +1,40 @@
+{
+    "stage": "order_aggregation",
+    "input_order_items": 110104,
+    "input_unique_orders": 96394,
+    "aggregated_orders": 96394,
+    "output_column_count": 16,
+    "total_items_reconciled": 110104,
+    "single_item_orders": 86766,
+    "multi_item_orders": 9628,
+    "multi_seller_orders": 1273,
+    "orders_with_missing_distance": 481,
+    "orders_with_all_distances_missing": 477,
+    "orders_with_missing_total_weight": 22,
+    "orders_with_missing_total_volume": 16,
+    "total_order_price": 13211577.33,
+    "total_freight_value": 2197041.51,
+    "output_columns": [
+        "order_id",
+        "total_items",
+        "unique_products",
+        "unique_sellers",
+        "unique_product_categories",
+        "dominant_product_category",
+        "total_order_price",
+        "total_freight_value",
+        "total_product_weight_g",
+        "total_product_volume_cm3",
+        "min_shipping_distance_km",
+        "mean_shipping_distance_km",
+        "max_shipping_distance_km",
+        "distance_missing_ratio",
+        "weight_missing_ratio",
+        "volume_missing_ratio"
+    ],
+    "aggregation_policies": {
+        "physical_totals": "complete_measurements_only",
+        "distance_statistics": "available_measurements",
+        "dominant_category_tie_break": "alphabetical"
+    }
+}

@@ -1,0 +1,48 @@
+{
+    "stage": "product_preprocessing",
+    "original_products": 32951,
+    "prepared_products": 32951,
+    "category_summary": {
+        "missing_category_rows": 610,
+        "translated_category_rows": 32328,
+        "untranslated_category_rows": 13
+    },
+    "unique_output_categories": 74,
+    "measurement_summary": {
+        "product_weight_g": {
+            "original_missing_rows": 2,
+            "zero_rows_converted_to_missing": 4,
+            "output_missing_rows": 6,
+            "valid_rows": 32945
+        },
+        "product_length_cm": {
+            "original_missing_rows": 2,
+            "zero_rows_converted_to_missing": 0,
+            "output_missing_rows": 2,
+            "valid_rows": 32949
+        },
+        "product_height_cm": {
+            "original_missing_rows": 2,
+            "zero_rows_converted_to_missing": 0,
+            "output_missing_rows": 2,
+            "valid_rows": 32949
+        },
+        "product_width_cm": {
+            "original_missing_rows": 2,
+            "zero_rows_converted_to_missing": 0,
+            "output_missing_rows": 2,
+            "valid_rows": 32949
+        }
+    },
+    "missing_volume_rows": 2,
+    "valid_volume_rows": 32949,
+    "output_columns": [
+        "product_id",
+        "product_category",
+        "product_weight_g",
+        "product_length_cm",
+        "product_height_cm",
+        "product_width_cm",
+        "product_volume_cm3"
+    ]
+}

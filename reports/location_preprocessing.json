@@ -1,0 +1,43 @@
+{
+    "stage": "location_preprocessing",
+    "geographic_lookup_rows": 19011,
+    "geographic_aggregation_method": "median",
+    "customers": {
+        "entity": "customer",
+        "original_rows": 99441,
+        "prepared_rows": 99441,
+        "matched_rows": 99162,
+        "missing_or_invalid_zip_rows": 0,
+        "unmatched_zip_rows": 279,
+        "missing_coordinate_rows": 279,
+        "coverage_percentage": 99.72,
+        "output_columns": [
+            "customer_id",
+            "customer_zip_prefix",
+            "customer_city",
+            "customer_state",
+            "customer_latitude",
+            "customer_longitude",
+            "customer_geo_observations"
+        ]
+    },
+    "sellers": {
+        "entity": "seller",
+        "original_rows": 3095,
+        "prepared_rows": 3095,
+        "matched_rows": 3088,
+        "missing_or_invalid_zip_rows": 0,
+        "unmatched_zip_rows": 7,
+        "missing_coordinate_rows": 7,
+        "coverage_percentage": 99.77,
+        "output_columns": [
+            "seller_id",
+            "seller_zip_prefix",
+            "seller_city",
+            "seller_state",
+            "seller_latitude",
+            "seller_longitude",
+            "seller_geo_observations"
+        ]
+    }
+}
